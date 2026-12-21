@@ -1,0 +1,2 @@
+NSCameraUsageDescription = "Per leggere il codice QR dei dispositivi da aggiungere.";
+NSLocalNetworkUsageDescription = "Ghiotta cerca il tuo server Ghiotta nella rete locale.";

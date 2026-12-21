@@ -1,0 +1,2 @@
+NSCameraUsageDescription = "Scans the QR code of the devices to add.";
+NSLocalNetworkUsageDescription = "Ghiotta looks for your Ghiotta server on the local network.";
