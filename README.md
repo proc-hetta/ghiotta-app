@@ -89,8 +89,8 @@ are in [Development](docs/development.md).
 ## Releasing
 
 ```sh
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.2.0+7
+git push origin v1.2.0+7
 ```
 
 GitHub Actions tests the app, builds and signs the APK, and publishes it. Version numbers, the signing key and local

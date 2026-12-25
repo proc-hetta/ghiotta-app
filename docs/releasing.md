@@ -5,8 +5,8 @@
 [← Documentation](README.md) · code: [ci.yml](../.github/workflows/ci.yml), [release.yml](../.github/workflows/release.yml)
 
 ```sh
-git tag v1.2.0
-git push origin v1.2.0
+git tag v1.2.0+7
+git push origin v1.2.0+7
 ```
 
 The rest happens on GitHub:
@@ -15,27 +15,27 @@ The rest happens on GitHub:
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"sans-serif","primaryColor":"#14124A","primaryTextColor":"#FAFAFF","primaryBorderColor":"#9B63FF","lineColor":"#8A63F0","textColor":"#8A63F0","titleColor":"#8A63F0","secondaryColor":"#2A1F6B","tertiaryColor":"#2A1F6B","nodeTextColor":"#FAFAFF","clusterBkg":"#7D4BFF1A","clusterBorder":"#8A63F0","edgeLabelBackground":"#2A1F6B","actorBkg":"#14124A","actorTextColor":"#FAFAFF","actorBorder":"#9B63FF","actorLineColor":"#8A63F0","signalColor":"#8A63F0","signalTextColor":"#8A63F0","labelBoxBkgColor":"#2A1F6B","labelBoxBorderColor":"#9B63FF","labelTextColor":"#FAFAFF","loopTextColor":"#8A63F0","noteBkgColor":"#2A1F6B","noteTextColor":"#FAFAFF","noteBorderColor":"#BE64FF","sequenceNumberColor":"#FAFAFF","activationBkgColor":"#7D4BFF","transitionLabelColor":"#FAFAFF","transitionColor":"#8A63F0","specialStateColor":"#BE64FF","classText":"#FAFAFF"}}}%%
 flowchart TD
     push(["Push to a branch"]) --> ci
-    tag(["Push of a tag vX.Y.Z"]) --> ci
+    tag(["Push of a tag"]) --> v{"Like vX.Y.Z+N?"}
+    v -->|no| wrong(["Stop"])
+    v -->|yes| ci
     subgraph ci["CI"]
         f["format"] --> g["generate code"] --> a["analyze"] --> t["test"]
     end
-    ci -->|"only for tags"| v["Version from the tag"]
-    v --> k["Restore the key<br/>from the secrets"]
+    ci -->|"only for tags"| k["Restore the key<br/>from the secrets"]
     k --> b["Build the APK<br/>arm64 and arm"]
     b --> d["Delete the key"]
     d --> s{"Signed with<br/>the expected key?"}
     s -->|no| stop(["Stop"])
-    s -->|yes| rel["GitHub release<br/>ghiotta-X.Y.Z.apk"]
+    s -->|yes| rel["GitHub release<br/>ghiotta-X.Y.Z-N.apk"]
 ```
 
 ## Versions
 
-The version is the tag's; the one in `pubspec.yaml` only counts for local builds. Android wants a build number that
-always grows:
+The version is the tag's; the one in `pubspec.yaml` only counts for local builds. `v1.2.0+7` is version 1.2.0, build 7.
 
-> build number = major × 10000 + minor × 100 + patch
-
-`v1.2.3` is 10203. Minor and patch stop at 99, and the workflow refuses more: `v1.0.100` would be the same as `v1.1.0`.
+**The build number never starts over**: after `v1.0.0+2` comes `v1.0.1+3`, not `v1.0.1+1`. Android looks only at that
+number, and refuses to install a lower one over a higher one. The workflow checks the shape of the tag, not that the
+number has grown.
 
 ## The signing key
 
@@ -80,6 +80,7 @@ would work, until the first official update.
 
 ## Before a tag
 
+- [ ] The build number is one more than the last release's
 - [ ] CI is green on the commit to release
 - [ ] Tried on a real phone: first connection, switching, coming back from the background
 - [ ] If the server's API changed, the server at home is already updated

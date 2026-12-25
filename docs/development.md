@@ -15,7 +15,7 @@ fvm dart run build_runner build
 fvm flutter run
 ```
 
-Android needs the SDK 37 and a JDK 17 or later; iOS needs a Mac with Xcode. Without FVM, drop `fvm` from the commands.
+Android needs the SDK 37 and a JDK 21 or later; iOS needs a Mac with Xcode. Without FVM, drop `fvm` from the commands.
 
 To use the app you need a [ghiotta-server](https://github.com/proc-hetta/ghiotta-server) on the same network, announcing
 itself. Its documentation explains how to run one with simulated Matter devices. On Windows and macOS the server doesn't
