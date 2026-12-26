@@ -71,8 +71,7 @@ class LocalNetworkRepo {
     var access = true;
     try {
       // For older versions the library says denied.
-      if (!kIsWeb &&
-          defaultTargetPlatform == TargetPlatform.android &&
+      if (defaultTargetPlatform == TargetPlatform.android &&
           await androidSdk() >= 37) {
         access = await read();
       }
