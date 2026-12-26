@@ -1,4 +1,4 @@
-<img src="assets/logo.png" align="right" width="72" alt="">
+<img src="assets/logo.svg" align="right" width="72" alt="">
 
 # Design decisions
 

@@ -1,4 +1,4 @@
-<img src="assets/logo.png" align="right" width="72" alt="">
+<img src="assets/logo.svg" align="right" width="72" alt="">
 
 # Design
 
@@ -6,37 +6,40 @@
 
 ## Brand
 
-<p align="center"><img src="assets/logo.png" width="160" alt="The icon: a white house with arrows entering from the left, violet waves above the roof, and a violet i as its door"></p>
+<p align="center"><img src="assets/logo.svg" width="160" alt="The icon: on yellow, a black head with an X for an eye and a wisp on top, among four red blocks"></p>
 
-A house open on the left, where two arrows come in; waves above the roof for the wireless network; and an "i" as its
-door, which is also a person at home.
+A black head with an X for an eye and a wisp on top, among four red blocks that make room for it.
 
 | Colour | Value | Use |
 |---|---|---|
-| <img src="assets/00022b.svg" width="16" alt=""> Night | `#00022B` | background of the icon and the splash screen |
-| <img src="assets/fafaff.svg" width="16" alt=""> White | `#FAFAFF` | the house |
-| <img src="assets/be64ff.svg" width="16" alt=""> Orchid | `#BE64FF` | top of the gradient |
-| <img src="assets/7d4bff.svg" width="16" alt=""> Violet | `#7D4BFF` | bottom of the gradient |
+| <img src="assets/ffcc33.svg" width="16" alt=""> Yellow | `#FFCC33` | background of the icon |
+| <img src="assets/ff0033.svg" width="16" alt=""> Red | `#FF0033` | the blocks |
+| <img src="assets/141414.svg" width="16" alt=""> Ink | `#141414` | the head; background of the splash screen and of the dark icon |
+| <img src="assets/f6f1e7.svg" width="16" alt=""> Paper | `#F6F1E7` | the head on ink |
 
-The gradient runs from top to bottom, on the waves and the "i" only.
+Yellow is the main version. The one on ink is for dark places: the splash screen and iOS's dark icon.
 
 ## Icon and splash screen
 
+Vectors wherever the system takes them: SVG on iOS and in these pages, vector drawables on Android, which doesn't read
+SVG. App icons on iOS and on Android before 8 have to be PNG.
+
 | Platform | Files | Notes |
 |---|---|---|
-| Android 8+ | `mipmap-anydpi-v26/ic_launcher.xml` | adaptive: foreground over `brand_background`, within the safe zone since every launcher cuts its own shape |
-| Android 13+ | the same, `monochrome` | tinted by the system for themed icons |
+| Android 8+ | `mipmap-anydpi-v26/ic_launcher.xml`, `drawable/ic_launcher_foreground.xml` | adaptive: foreground over `icon_background`, within the safe zone since every launcher cuts its own shape |
+| Android 13+ | the same, `drawable/ic_launcher_monochrome.xml` | tinted by the system for themed icons |
 | Android, older | `mipmap-*/ic_launcher.png` | |
-| Android 12+ splash | `windowSplashScreen*` in the styles | drawn by the system: background and icon |
-| Android, older splash | `launch_background.xml`, `drawable-xxhdpi/splash.png` | |
-| iOS | `AppIcon.appiconset`, `LaunchImage`, `LaunchScreen.storyboard` | square and opaque: the system rounds it |
+| Android 12+ splash | `windowSplashScreen*` in the styles, `drawable/splash.xml` | drawn by the system: `splash_background` and icon |
+| Android, older splash | `launch_background.xml`, `drawable/splash.xml` | |
+| iOS icon | `AppIcon.appiconset` | one 1024 px image each for light, dark and tinted; square and opaque: the system scales and rounds them |
+| iOS splash | `LaunchImage`, `LaunchScreen.storyboard` | |
 
-The splash screen is dark in both themes, like the icon.
+The splash screen is dark in both themes, so as not to dazzle at night.
 
 ## The app's theme
 
 Inside, the app uses Material 3 with colours derived from a **green** seed, light or dark as the system says. It doesn't
-use the brand's violet. The colours come from two `ColorScheme.fromSeed` calls in [lib/app.dart](../lib/app.dart);
+use the brand's colours. The colours come from two `ColorScheme.fromSeed` calls in [lib/app.dart](../lib/app.dart);
 widgets only use roles such as `primaryContainer`, so changing the seed changes everything.
 
 The rest of the colour on screen belongs to the lamps: see

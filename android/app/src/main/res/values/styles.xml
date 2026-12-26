@@ -6,7 +6,7 @@
              the Flutter engine draws its first frame -->
         <item name="android:windowBackground">@drawable/launch_background</item>
         <!-- From Android 12 the system draws the splash screen with these -->
-        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/brand_background</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/splash_background</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash</item>
     </style>
     <!-- Theme applied to the Android Window as soon as the process has started.
